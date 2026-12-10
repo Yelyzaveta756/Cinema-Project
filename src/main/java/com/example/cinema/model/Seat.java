@@ -1,11 +1,7 @@
 package com.example.cinema.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
-// use lombok just for experience
 @Getter
 @Setter
 @NoArgsConstructor
