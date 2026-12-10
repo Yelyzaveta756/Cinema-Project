@@ -1,0 +1,79 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session</title>
+    <style>
+        .hall { display: inline-block; margin: 20px 0; }
+        .screen {
+            text-align: center;
+            background: #ccc;
+            padding: 6px;
+            margin: 0 0px 20px 60px;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            letter-spacing: 6px;
+            color: #555;
+        }
+        .seats {
+            display: grid;
+            grid-template-columns: 60px repeat(10, 36px);
+            gap: 8px;
+            align-items: center;
+        }
+        .row-label { font-size: 14px; color: #666; }
+        .seat input { display: none; }
+        .seat span {
+            display: block;
+            width: 36px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            font-size: 12px;
+            border: 1px solid #888;
+            border-radius: 6px 6px 3px 3px;
+            background: #e8f5e9;
+            cursor: pointer;
+        }
+        .seat span:hover { background: #c8e6c9; }
+        .seat input:checked + span { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+        .seat.booked span {
+            background: #e57373;
+            border-color: #b71c1c;
+            color: #fff;
+            cursor: not-allowed;
+        }
+        .legend { margin-top: 15px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<a th:href="@{/sessions}">← Back to sessions</a>
+<h1 th:text="${movieSession.movieTitle} + ', ' + ${movieSession.startTime}"></h1>
+<p th:text="'Hall ' + ${movieSession.hall} + ', base price: ' + ${movieSession.price}"></p>
+
+<form th:action="@{/sessions/{id}/book(id=${movieSession.id})}" method="post">
+    <div class="hall">
+        <div class="screen">Screen</div>
+
+        <div class="seats">
+            <th:block th:each="seat, st : ${seats}">
+                <div class="row-label" th:if="${st.index % 10 == 0}"
+                     th:text="'Row ' + ${seat.row}"></div>
+                <label class="seat" th:classappend="${seat.booked} ? 'booked'">
+                    <input type="radio" name="seatId" th:value="${seat.id}"
+                           th:disabled="${seat.booked}">
+                    <span th:text="${seat.number}"></span>
+                </label>
+            </th:block>
+        </div>
+    </div>
+
+    <p>Name: <input type="text" name="customerName" th:value="${customerName}" required></p>
+    <button type="submit">Book</button>
+</form>
+<p class="legend">Red seats are taken. The last row costs 30% more.</p>
+
+<p th:if="${message}" th:text="${message}" style="color:green"></p>
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+</body>
+</html>

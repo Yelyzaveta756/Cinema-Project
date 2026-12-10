@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sessions</title>
+</head>
+<body>
+<h1>Sessions</h1>
+<table border="1" cellpadding="5">
+    <tr><th>Movie</th><th>Time</th><th>Hall</th><th>Price</th><th></th></tr>
+    <tr th:each="s : ${sessions}">
+        <td th:text="${s.movieTitle}"></td>
+        <td th:text="${s.startTime}"></td>
+        <td th:text="'Hall ' + ${s.hall}"></td>
+        <td th:text="${s.price}"></td>
+        <td><a th:href="@{/sessions/{id}(id=${s.id})}">Choose seat</a></td>
+    </tr>
+</table>
+</body>
+</html>
