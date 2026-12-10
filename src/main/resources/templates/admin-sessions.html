@@ -1,17 +1,22 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Admin-session</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #888; padding: 5px 8px; }
+        th { background: #eee; }
+    </style>
 </head>
 <body>
 <h1>Admin: session</h1>
 <a th:href="@{/admin/sessions/new}">+ New session</a> |
 <a th:href="@{/admin/tickets}">Ticket</a>
-<table border="1" cellpadding="5">
+<table>
     <tr><th>ID</th><th>Movie</th><th>Time</th><th>Hall</th><th>Price</th></tr>
     <tr th:each="s : ${sessions}">
         <td th:text="${s.id}"></td>

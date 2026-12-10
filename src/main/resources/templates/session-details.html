@@ -1,5 +1,5 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,7 @@
             text-align: center;
             background: #ccc;
             padding: 6px;
-            margin: 0 0px 20px 60px;
+            margin: 0 0 20px 60px;
             border-radius: 0 0 50% 50% / 0 0 100% 100%;
             letter-spacing: 6px;
             color: #555;
@@ -68,7 +68,7 @@
         </div>
     </div>
 
-    <p>Name: <input type="text" name="customerName" th:value="${customerName}" required></p>
+    <p><label>Name: <input type="text" name="customerName" th:value="${customerName}" required></label></p>
     <button type="submit">Book</button>
 </form>
 <p class="legend">Red seats are taken. The last row costs 30% more.</p>
