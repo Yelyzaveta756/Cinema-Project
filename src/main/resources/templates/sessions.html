@@ -14,15 +14,25 @@
 </head>
 <body>
 <h1>Sessions</h1>
-<table>
+<table th:unless="${#lists.isEmpty(sessions)}">
     <tr><th>Movie</th><th>Time</th><th>Hall</th><th>Price</th><th></th></tr>
     <tr th:each="s : ${sessions}">
         <td th:text="${s.movieTitle}"></td>
         <td th:text="${s.startTime}"></td>
-        <td th:text="'Hall ' + ${s.hall}"></td>
+        <td th:switch="${s.hall}">
+            <span th:case="1">Hall 1 (Standard)</span>
+            <span th:case="2">Hall 2 (Standard)</span>
+            <span th:case="3">Hall 3 (Comfort)</span>
+            <span th:case="4">Hall 4 (Comfort)</span>
+            <span th:case="5">Hall 5 (IMAX)</span>
+            <span th:case="6">Hall 6 (IMAX)</span>
+            <span th:case="*" th:text="'Hall ' + ${s.hall}"></span>
+        </td>
         <td th:text="${s.price}"></td>
         <td><a th:href="@{/sessions/{id}(id=${s.id})}">Choose seat</a></td>
     </tr>
 </table>
+
+    <p th:if="${#lists.isEmpty(sessions)}">No sessions yet.</p>
 </body>
 </html>

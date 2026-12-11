@@ -68,12 +68,14 @@
         </div>
     </div>
 
-    <p><label>Name: <input type="text" name="customerName" th:value="${customerName}" required></label></p>
+    <p><label>Name: <input type="text" name="customerName" th:value="${customerName} ?: ''" required></label></p>
     <button type="submit">Book</button>
 </form>
 <p class="legend">Red seats are taken. The last row costs 30% more.</p>
 
 <p th:if="${message}" th:text="${message}" style="color:green"></p>
 <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+
 </body>
 </html>

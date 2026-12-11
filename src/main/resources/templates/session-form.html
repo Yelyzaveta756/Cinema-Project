@@ -14,7 +14,7 @@
       method="post">
     <p><label>Movie: <input type="text" th:field="*{movieTitle}" placeholder="Specify the movie title" required></label></p>
     <p><label>Date and time: <input type="text" th:field="*{startTime}" placeholder="2026-12-05 18:00" required></label></p>
-    <p><label>Hall: <input type="number" min="1" th:field="*{hall}" required></label></p>
+    <p><label>Hall: <input type="number" min="1" max="6" th:field="*{hall}" required></label></p>
     <p><label>Price: <input type="number" step="0.10" min="1" th:field="*{price}" required></label></p>
     <button type="submit">Save</button>
     <a th:href="@{/admin/sessions}">Cancel</a>

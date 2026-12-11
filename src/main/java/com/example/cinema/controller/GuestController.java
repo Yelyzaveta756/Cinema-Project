@@ -24,6 +24,11 @@ public class GuestController {
     @Autowired
     private ObjectProvider<TicketOrder> orderProvider;
 
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/sessions";
+    }
+
     @GetMapping("/sessions")
     public String sessions(Model model) {
         model.addAttribute("sessions", sessionService.findAll());
