@@ -28,7 +28,8 @@ public class AdminController {
 
     @GetMapping("/sessions/new")
     public String newSessionForm(Model model) {
-        model.addAttribute("movieSession", new Session());
+        Session session = new Session();
+        model.addAttribute("movieSession", session);
         return "session-form";
     }
 
@@ -50,7 +51,8 @@ public class AdminController {
     }
 
     @PostMapping("/sessions/{id}/edit")
-    public String updateSession(@PathVariable Long id, @ModelAttribute("movieSession") Session session) {
+    public String updateSession(@PathVariable Long id,
+                                @ModelAttribute("movieSession") Session session) {
         session.setId(id);
         sessionService.save(session);
         return "redirect:/admin/sessions";
